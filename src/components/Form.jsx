@@ -21,6 +21,9 @@ const [emailError, setEmailError] = useState('')
 const [success, setSuccess] = useState(false)
 const [error, setError] = useState(false)
 
+//state for loading button
+const [isSubmitting,setIsSubmitting]=useState(false)
+
   const insertRecord = (firstName,lastName,email,message) => {
   base("Landing Page").create(
     {
@@ -40,6 +43,7 @@ const [error, setError] = useState(false)
       setEmail('')
       setMessage('')
       setSuccess(true)
+      setIsSubmitting(false)
     }
   );
 };
@@ -50,7 +54,7 @@ const handleSubmit = (e) => {
     setEmailError('')
     setSuccess(false)
     setError(false)
-
+    setIsSubmitting(true)
 //added a var to check for all errs at once 
     let hasError = false
 
@@ -65,7 +69,10 @@ const handleSubmit = (e) => {
     setEmailError('Email format is incorrect')
     hasError=true
     }
-    if (hasError) return
+    if (hasError) {setIsSubmitting(false) 
+    return
+    }
+ 
   insertRecord(firstName, lastName, email, message)
 }
 
@@ -160,7 +167,8 @@ const handleSubmit = (e) => {
           type="submit"
           className="rounded-md bg-[#D4CFC9] px-3 py-2 text-sm font-extralight text-white shadow-xs hover:bg-[#6B5244] focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-[#6B5244]"
        onClick={handleSubmit}>
-          Submit
+        {isSubmitting ? "Loading":"Submit"}
+          
         </button>
       </div>
     </form>
