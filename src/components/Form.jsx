@@ -32,10 +32,11 @@ const [isSubmitting,setIsSubmitting]=useState(false)
       Email: email,
       Message: message
     },
-    function (err, record) {
+    function (err) {
       if (err) {
       setError(true)
         console.error(err);
+        setIsSubmitting(false);
         return;
       }
       setFirstName('')
@@ -80,8 +81,8 @@ const handleSubmit = (e) => {
   return (
 
     <form>
-     {success && <p className="text-[#6B5244] font-light text-lg">Thanks! We'll be in touch soon 🐾</p>}
-     {error && <p className="text-red-500 font-light text-lg">Sorry! there was an error ,please try again later </p>}
+     {success && <p className="text-green-600 font-light text-lg">Thanks! We'll be in touch soon 🐾</p>}
+     {error && <p className="text-red-600 font-light text-lg">Sorry! there was an error ,please try again later </p>}
 
       <div className="space-y-4 p-4 ">                
         <div className="border-b border-gray-900/10 pb-12 ">
@@ -165,6 +166,7 @@ const handleSubmit = (e) => {
       <div className="mt-6 flex items-center justify-center gap-x-6">
         <button
           type="submit"
+          disabled={isSubmitting}
           className="rounded-md bg-[#D4CFC9] px-3 py-2 text-sm font-extralight text-white shadow-xs hover:bg-[#6B5244] focus-visible:outline-2 focus-visible:outline-offset-2 focus:outline-[#6B5244]"
        onClick={handleSubmit}>
         {isSubmitting ? "Loading":"Submit"}
